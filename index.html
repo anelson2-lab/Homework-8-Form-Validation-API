@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support Request Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>IT Support Request Form</h1>
+        <p>Please complete the form below to submit a support request.</p>
+
+        <form id="support-form" novalidate>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="issue">Type of Issue</label>
+                <select id="issue" name="issue" required>
+                    <option value="">Select an issue</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Network">Network</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span class="error" id="issue-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Describe Your Issue</label>
+                <textarea id="description" name="description" required></textarea>
+                <span class="error" id="description-error"></span>
+            </div>
+
+            <button type="submit">Submit Request</button>
+
+            <p id="form-message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <section class="api-section">
+            <h2>Helpful IT Information</h2>
+            <button type="button" id="fetch-button">
+                Get Helpful Information
+            </button>
+            <div id="api-result" aria-live="polite"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
